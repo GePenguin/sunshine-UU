@@ -812,7 +812,7 @@ namespace config {
     true,  // lock_on_disable
     false,  // lock_on_disconnect
     true,  // hide_cursor
-    true,  // block_input
+    false,  // block_input
     250  // settle_delay_ms
   };
 

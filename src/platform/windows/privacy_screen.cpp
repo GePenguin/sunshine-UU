@@ -16,9 +16,9 @@
  *     hardware mouse cursor, matching GameViewer's system_cursor_guard.cpp.
  *     Moonlight renders the cursor on the client side so the remote user experiences
  *     seamless control while the physical screen reveals zero mouse movement.
- *   - Input isolation: Optional BlockInput(TRUE) blocks local physical keyboard
- *     and mouse input so passers-by cannot disturb the session, while SendInput()
- *     used by Sunshine's remote input injection continues to work unaffected.
+ *   - Input note: Win32 BlockInput(TRUE) is intentionally avoided because it
+ *     blocks SendInput() calls from other threads, which would break Sunshine's
+ *     multi-threaded remote keyboard/mouse injection.
  *   - Session awareness: WTSRegisterSessionNotification provides event-driven
  *     detection of workstation lock/unlock, temporarily revealing the login UI
  *     when locked and re-covering upon unlock without CPU polling.
@@ -224,6 +224,17 @@ namespace platf::privacy {
     image_ok = false;
     if (!cfg.image_path.empty()) {
       image_ok = decode_image(utf_utils::from_utf8(cfg.image_path), img);
+    }
+    if (!image_ok) {
+      // Fallback: search for privacy_wallpaper.png in the executable's directory
+      std::array<WCHAR, MAX_PATH> mod {};
+      if (GetModuleFileNameW(nullptr, mod.data(), (DWORD) mod.size())) {
+        auto sep = wcsrchr(mod.data(), L'\\');
+        if (sep) {
+          *sep = 0;
+          image_ok = decode_image(std::wstring(mod.data()) + L"\\privacy_wallpaper.png", img);
+        }
+      }
     }
     if (!image_ok) {
       int w = GetSystemMetrics(SM_CXSCREEN);

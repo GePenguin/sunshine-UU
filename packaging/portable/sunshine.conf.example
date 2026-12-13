@@ -1,0 +1,18 @@
+﻿# Sunshine portable - example configuration
+# Rename to sunshine.conf or adjust as needed. On first run Sunshine will create missing state files here.
+
+gamepad_driver = vigembus
+locale = zh
+
+# ---- privacy screen (UU Remote equivalent) ----
+privacy_screen_enabled = true
+# Path to your privacy wallpaper (PNG/JPG/BMP/GIF), relative to Sunshine folder or absolute.
+# If omitted or unavailable, Sunshine falls back to privacy_wallpaper.png in the exe folder, then solid colour.
+privacy_screen_image = privacy_wallpaper.png
+privacy_screen_fallback_rgb = 0x000000
+privacy_lock_on_disable = true
+privacy_lock_on_disconnect = true
+privacy_hide_cursor = true
+# Keep false so Sunshine's multi-threaded SendInput remote keyboard/mouse injection is not blocked by Win32 BlockInput
+privacy_block_input = false
+privacy_settle_delay_ms = 250
